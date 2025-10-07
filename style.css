@@ -1,0 +1,297 @@
+/* Import Google Fonts - Font lucu dan manis */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Kalam:wght@300;400;700&display=swap');
+:root {
+    /* Palet Warna Coquette Pink */
+    --pink-coquette: #f7b2b7; /* Merah muda utama/sedang */
+    --pink-gelap: #f28b91; /* Merah muda lebih gelap/tebal */
+    --pink-muda: #ffdde0; /* Merah muda sangat muda/background */
+    --putih: #ffffff;
+    --font-utama: 'Arial', sans-serif; 
+    --warna-teks-gelap: #4c4c4c;
+    --warna-teks-chat: #555;
+}
+
+body {
+    font-family: var(--font-utama);
+    background-color: var(--pink-muda);
+    /* Ganti background-image dengan gambar motif pita/hati coquette Anda */
+    background-image: url('https://i.imgur.com/example-bow-bg.png'); 
+    background-size: 150px; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#mainContainer {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 90%;
+    min-width: 320px;
+}
+
+/* Pengaturan Tampilan Halaman */
+.tampilan-konten {
+    display: none; /* Semua tampilan disembunyikan secara default */
+}
+.tampilan-konten.aktif {
+    display: block; /* Tampilan aktif yang akan muncul */
+}
+
+/* Gambar Animasi */
+.gambar-animasi {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite; 
+}
+@keyframes bounce {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-5px);}
+}
+
+/* Judul dan Teks */
+h1 { color: var(--pink-gelap); font-size: 1.8em; margin-bottom: 25px; }
+h2 { color: var(--pink-coquette); font-size: 1.2em; margin-bottom: 30px; }
+h3 { color: #884a4f; margin-bottom: 15px; } /* Untuk teks "Hum!" */
+.chat-text { margin-bottom: 20px; font-style: italic; color: var(--warna-teks-chat); font-weight: 500;}
+
+/* Kotak Wish/Ucapan */
+.wish-box {
+    background-color: var(--pink-muda);
+    border: 1px solid var(--pink-coquette);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: left; /* Teks harus rata kiri */
+}
+.wish-box p {
+    margin-bottom: 10px;
+    color: var(--warna-teks-gelap);
+    line-height: 1.4;
+}
+
+
+/* ==================================== */
+/* Tombol Style */
+/* ==================================== */
+
+.tombol-utama, .tombol-opsi {
+    background-color: var(--pink-gelap);
+    color: var(--putih);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px var(--pink-coquette);
+    transition: all 0.2s;
+    margin: 5px;
+}
+.tombol-opsi {
+    background-color: var(--pink-muda);
+    color: var(--pink-gelap);
+    box-shadow: 0 3px var(--pink-coquette);
+    border: 1px solid var(--pink-coquette);
+    font-weight: bold;
+}
+.tombol-utama:hover, .tombol-opsi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px var(--pink-gelap);
+}
+.tombol-back {
+    background-color: #fce8eb;
+    color: #884a4f;
+    box-shadow: none;
+    margin-top: 15px;
+    font-weight: 500;
+    border: 1px solid #fce8eb;
+}
+.tombol-back:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px var(--pink-coquette);
+}
+.tombol-grup { margin-top: 20px; }
+
+
+/* ==================================== */
+/* Keypad & Input Kode Style */
+/* ==================================== */
+
+.input-kode { display: flex; justify-content: center; margin-bottom: 30px; }
+.input-kode span {
+    width: 40px; height: 50px;
+    border: 3px solid var(--pink-coquette);
+    border-radius: 10px; margin: 0 5px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 2em; color: var(--pink-gelap);
+    background-color: var(--putih);
+}
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 300px; margin: 0 auto 20px; }
+.keypad button {
+    background-color: var(--pink-coquette); color: var(--putih);
+    border: none; padding: 20px; font-size: 1.5em;
+    border-radius: 15px; cursor: pointer; box-shadow: 0 3px var(--pink-gelap);
+    transition: background-color 0.1s;
+}
+.keypad button:active { box-shadow: 0 1px var(--pink-gelap); transform: translateY(2px); }
+.clue { color: var(--pink-coquette); font-style: italic; font-size: 0.9em; }
+
+
+/* ==================================== */
+/* STYLE TYPING ANIMATION BARU */
+/* ==================================== */
+
+#wishBox {
+    /* Pastikan kontainer memiliki lebar yang ditentukan untuk menampung teks */
+    white-space: nowrap; 
+    overflow: hidden; /* Menyembunyikan teks yang belum diketik */
+    font-size: 0.95em;
+}
+
+#teksWish {
+    display: inline-block; /* Agar bisa dianimasikan lebarnya */
+    overflow: hidden; 
+    /* Atur border-right sebagai kursor */
+    border-right: .15em solid var(--pink-gelap); 
+    padding-right: 2px;
+    /* Lebar awal diatur 0 oleh JS */
+    width: 0; 
+}
+
+/* Animasi untuk efek kursor berkedip */
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--pink-gelap); }
+}
+
+/* Matikan kursor saat animasi selesai, dan biarkan teks wrapping */
+.typing-done #teksWish {
+    border-right: none;
+    white-space: normal; 
+}
+/* ==================================== */
+/* STYLE TYPING ANIMATION BARU */
+/* ==================================== */
+
+#wishBox {
+    /* Pastikan kontainer wish-box memiliki properti ini */
+    white-space: nowrap; 
+    overflow: hidden; 
+    font-size: 0.95em;
+    text-align: left;
+}
+
+#teksWish {
+    display: inline-block;
+    overflow: hidden; 
+    /* Atur border-right sebagai kursor default */
+    border-right: .15em solid var(--pink-gelap); 
+    padding-right: 2px;
+    width: 0; /* Awalnya 0 agar efek typing terlihat */
+}
+
+/* Kursor berkedip (Hanya untuk animasi kursor) */
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--pink-gelap); }
+}
+
+/* Matikan kursor setelah typing selesai */
+.typing-done #teksWish {
+    border-right: none;
+    /* Biarkan teks wrapping (turun baris) setelah animasi selesai */
+    white-space: normal; 
+}
+
+/* Keyframe untuk efek typing (mengubah lebar dari 0% ke 100%) */
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+/* ==================================== */
+/* Style & Animasi Balon */
+/* ==================================== */
+
+.balon {
+    position: fixed; /* Penting agar balon melayang di atas konten */
+    bottom: -50px; /* Mulai dari bawah layar */
+    width: 40px;
+    height: 40px;
+    background-color: var(--pink-coquette); /* Warna dasar balon */
+    border-radius: 50%; /* Membuat bentuk lingkaran */
+    opacity: 0.8;
+    z-index: -1; /* Agar balon berada di belakang konten utama */
+    box-shadow: inset -3px -3px 5px rgba(0,0,0,0.2); /* Efek 3D ringan */
+}
+
+/* Pseudo-element untuk simpul/ekor balon */
+.balon::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 10px solid var(--pink-coquette); /* Warna ekor balon */
+}
+
+/* Animasi untuk balon (terbang ke atas dan menghilang) */
+@keyframes terbangBalon {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.2); /* Terbang melewati atas layar */
+        opacity: 0; /* Menghilang di akhir */
+    }
+}
+/* ==================================== */
+/* Pengaturan Font Spesifik Per Halaman */
+/* ==================================== */
+
+/* Tampilan 1: Nyapa */
+#tampilan_nyapa {
+    font-family: 'Dancing Script', cursive;
+}
+#tampilan_nyapa h1 {
+    font-size: 2.2em; /* Perbesar sedikit untuk Dancing Script */
+}
+
+/* Tampilan 2: Keypad Password */
+#tampilan_keypad {
+    font-family: 'Kalam', cursive;
+}
+#tampilan_keypad h2 {
+    font-weight: 700;
+}
+
+/* Tampilan 3: Konfirmasi & Tampilan 4: Nolak (Menggunakan font default coquette/Arial) */
+/* Tidak perlu ditambahkan jika Anda ingin menggunakan font default */
+
+/* Tampilan 5: Terima Kasih */
+#tampilan_makasih {
+    font-family: 'Kalam', cursive;
+}
+
+/* Tampilan 6: Ucapan HBD */
+#tampilan_hbd {
+    font-family: 'Dancing Script', cursive;
+}
+#tampilan_hbd h1 {
+    font-size: 2.5em; /* Lebih besar untuk HBD */
+}
+
+/* Tampilan 7: Wish (Typing Animation) */
+#tampilan_wish {
+    font-family: 'Kalam', cursive; /* Cocok untuk efek tulisan tangan/pena */
+}

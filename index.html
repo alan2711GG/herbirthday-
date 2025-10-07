@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>️HER BIRTHDAY</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <div id="mainContainer">
+        
+        <div id="tampilan_nyapa" class="tampilan-konten aktif">
+            <h1>haiii jihannn</h1>
+            <button class="tombol-utama" onclick="gantiTampilan('keypad')">tap disinii <3</button>
+        </div>
+
+        <div id="tampilan_keypad" class="tampilan-konten tersembunyi">
+            <h2>hihi coba tebak passwordnya, i bet u know!</h2>
+            <div id="inputKode" class="input-kode">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="keypad">
+                <button onclick="masukkanAngka('1')">1</button>
+                <button onclick="masukkanAngka('2')">2</button>
+                <button onclick="masukkanAngka('3')">3</button>
+                <button onclick="masukkanAngka('4')">4</button>
+                <button onclick="masukkanAngka('5')">5</button>
+                <button onclick="masukkanAngka('6')">6</button>
+                <button onclick="masukkanAngka('7')">7</button>
+                <button onclick="masukkanAngka('8')">8</button>
+                <button onclick="masukkanAngka('9')">9</button>
+                <button onclick="hapusAngka()">❌</button>
+                <button onclick="masukkanAngka('0')">0</button>
+                <button onclick="cekKode()">✅</button>
+            </div>
+            <p class="clue">clue:ur birthdate</p>
+            <button class="tombol-back" onclick="gantiTampilan('nyapa')">back</button>
+        </div>
+        
+        <div id="tampilan_konfirmasi" class="tampilan-konten tersembunyi">
+            <h2>are u readyy to open thissss?</h2>
+            <div class="tombol-grup">
+                <button class="tombol-opsi" onclick="gantiTampilan('makasih')">sure</button>
+                <button class="tombol-opsi tombol-back" onclick="gantiTampilan('nolak')">no</button>
+            </div>
+        </div>
+
+        <div id="tampilan_nolak" class="tampilan-konten tersembunyi">
+            <h3></h3>
+            <p class="chat-text">hahaha gaa bisaaa</p>
+            <button class="tombol-back" onclick="gantiTampilan('konfirmasi')">back</button>
+        </div>
+
+        <div id="tampilan_makasih" class="tampilan-konten tersembunyi">
+            <p class="chat-text">yeayy makasii udaaa jawab "SURE" last one i made something for u hann...</p>
+            <button class="tombol-opsi" onclick="gantiTampilan('hbd')">okeeii</button>
+        </div>
+        
+        <div id="tampilan_hbd" class="tampilan-konten tersembunyi">
+            <h1>happy birthday jihan</h1>
+            <p class="chat-text">selamat bertumbuh lebih baik lagi yaa, semoga sehat selalu dan bahagia selalu ya hannn ...</p>
+            <button class="tombol-opsi" onclick="gantiTampilan('wish')">aku nulis sesesuatu buatt kamuuu</button>
+        </div>
+        
+        <div id="tampilan_wish" class="tampilan-konten tersembunyi">
+            <h2>a wish for u on ur birthday </h2>
+            <div id="wishBox" class="wish-box typing-container">
+                <p id="teksWish" class="typing-text">
+                    haii hann, i hope good things always follow you. may the universe guide you and make your dreams easier to reach, whatever you wish for today, may it come true even when things don't go your way, don't give up on yourself. remember: you are loved and appreciated.
+                </p>
+            </div>
+            <button class="tombol-opsi" onclick="alert('happy birthday jihannn')">tap</button>
+        </div>
+
+    </div> <script src="script.js"></script>
+</body>
+</html>
